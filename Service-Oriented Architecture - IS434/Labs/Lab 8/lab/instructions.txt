@@ -1,0 +1,29 @@
+1.	Create a virtual environment (replace venv with your preferred name):
+python -m venv venv
+2.	Activate the virtual environment:
+venv\Scripts\activate
+3. From folder todo-flask-app
+    3.2 Examine requirements.txt
+    3.1 pip install -r requirements.txt
+4. Examine config.py and walkthrough the commented notes.
+5. Examine models.py [file that contain the model to be transformed to DB table]
+6. Examine seed.py [file contain seed data to be imported to the Databse]
+7. Set up the database
+   7.1 flask db init
+   7.2 flask db migrate -m "Initial migration."
+   7.3 flask db upgrade [Note: database created if sqlite used under instance folder]
+8. Add sample todos to the database
+   8.1  python seed.py [data in the seed file is exported to the TODOS DB]
+9. Examine extensions.py [and relate to the commands used in step 7]
+10. Examine resources.py 
+11. Examine app.py
+12. Run the backend app
+   12.1 python app.py
+   12.2 open the browser and navigate to http://127.0.0.1:5000 need to add /todos
+13. Now switch to MYSQL DB 
+   13.1 [check config_mysql.py file and copy its content to config.py] 
+   13.2 Redo step 7
+14. Rerun the app and ensure it is working correctly [step 12]
+15. Now run index.html from todo-frontend folder
+   15.1 Right click open with live server
+   15.2 open the browser and navigate to http://127.0.0.1:5500
