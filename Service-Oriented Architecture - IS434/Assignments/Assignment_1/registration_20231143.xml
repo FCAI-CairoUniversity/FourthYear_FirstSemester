@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<university>
+    <student sid="20231143" level="Fourth Year">
+        <name>Mohammed Atef</name>
+        <course cid="CS301">
+            <title>Data Structures
+            <credits>3</credits>
+            <semester>Summer 2026</semester>
+            <grade>A</grade>
+        </course>
+        <course cid="IS205">
+            <title>Database Management Systems</title>
+            <credits>3</credits>
+            <semester>Winter 2024</semester>
+        </course>
+        <course cid="HU401">
+            <title>Entrepreneurship</title>
+            <credits>2</credits>
+            <semester> winter 2024</semester>
+        </course>
+    </student>
+
+    <student sid="20236780" level="Fourth Year">
+        <name>Omar Adel</name>
+        <course cid="AI402">
+            <title>Machine Learning</title>
+            <credits>4</credits>
+            <semester>Fall 2026</semester>
+            <grade>A-</grade>
+        </course>
+    </student>
+
+    <student sid="20240560" level="Second Year">
+        <name>Ahmed Hassan</name>
+    </student>
+</university>

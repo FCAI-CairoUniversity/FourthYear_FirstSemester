@@ -1,0 +1,55 @@
+1)
+Line | Type | Reason | Fix |
+|---|---|---|---|
+| 13 | Not well-formed | The attribute value `D1` has no quotes. | `code="D1"` |
+| 15 | Not well-formed | A bare `&` is not allowed in XML. | `Ear &amp; Nose` |
+| 18 | Not well-formed | `</Age>` does not close `<age>`, because XML is case-sensitive. | `</age>` |
+| 22-23 | Not valid | The DTD requires `name` before `specialty`, but the file has them reversed. | Swap them. |
+| 25 | Not valid | `pname` is `#PCDATA` only, so it cannot contain a `<nickname>` child. | Remove the `<nickname>` element. |
+| 28-30 | Not valid | `patient` requires `pname` and `age`, and the second patient has no `age`. | Add an `<age>` element. |
+
+2)
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE clinic [
+  <!ELEMENT clinic (doctor+)>
+  <!ELEMENT doctor (name, specialty, patient*)>
+  <!ATTLIST doctor code CDATA #REQUIRED>
+  <!ELEMENT name (#PCDATA)>
+  <!ELEMENT specialty (#PCDATA)>
+  <!ELEMENT patient (pname, age)>
+  <!ELEMENT pname (#PCDATA)>
+  <!ELEMENT age (#PCDATA)>
+]>
+<clinic>
+  <doctor code="D1">
+    <name>Dr. Hany Fawzy</name>
+    <specialty>Ear &amp; Nose</specialty>
+    <patient>
+      <pname>Mona</pname>
+      <age>34</age>
+    </patient>
+  </doctor>
+  <doctor code="D2">
+    <name>Dr. Salma Adel</name>
+    <specialty>Cardiology</specialty>
+    <patient>
+      <pname>Karim</pname>
+      <age>41</age>
+    </patient>
+    <patient>
+      <pname>Laila</pname>
+      <age>25</age>
+    </patient>
+  </doctor>
+  <!-- new doctor, no patients assigned yet -->
+  <doctor code="D2">
+    <name>Dr. Omar Nabil</name>
+    <specialty>Dermatology</specialty>
+  </doctor>
+</clinic>
+
+3)
+No. The attribute is declared as `CDATA`, which accepts any text and does not require uniqueness, so the document is valid.
+To make the duplicate an error, change line 5 to:
+<!ATTLIST doctor code ID #REQUIRED>
+An `ID` attribute must be unique in the document, so the second `D2` would then cause a validity error.

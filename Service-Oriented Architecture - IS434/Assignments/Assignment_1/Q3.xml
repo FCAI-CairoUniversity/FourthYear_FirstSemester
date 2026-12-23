@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="http://soa.lab/20231143"
+    name="CourseRegistrationService"
+    targetNamespace="http://soa.lab/20231143">
+
+    <types>
+        <xsd:schema targetNamespace="http://soa.lab/20231143" elementFormDefault="qualified">
+
+            <xsd:complexType name="CourseType">
+                <xsd:sequence>
+                    <xsd:element name="title" type="xsd:string"/>
+                    <xsd:element name="credits" type="xsd:integer"/>
+                    <xsd:element name="grade" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="TranscriptType">
+                <xsd:sequence>
+                    <xsd:element name="studentName" type="xsd:string"/>
+                    <xsd:element name="courses">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="course" type="tns:CourseType" minOccurs="0" maxOccurs="unbounded"/>
+                            </xsd:sequence>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="gpa" type="xsd:decimal"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:element name="RegisterCourseRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="studentID" type="xsd:string"/>
+                        <xsd:element name="courseID" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="RegisterCourseResponse" type="xsd:string"/>
+
+            <xsd:element name="GetTranscriptRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="studentID" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="GetTranscriptResponse" type="tns:TranscriptType"/>
+
+            <xsd:element name="NotifyDropRequest">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="studentID" type="xsd:string"/>
+                        <xsd:element name="courseID" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+    </types>
+
+    <message name="RegisterCourseRequestMessage">
+        <part name="data" element="tns:RegisterCourseRequest"/>
+    </message>
+
+    <message name="RegisterCourseResponseMessage">
+        <part name="result" element="tns:RegisterCourseResponse"/>
+    </message>
+
+    <message name="GetTranscriptRequestMessage">
+        <part name="data" element="tns:GetTranscriptRequest"/>
+    </message>
+
+    <message name="GetTranscriptResponseMessage">
+        <part name="result" element="tns:GetTranscriptResponse"/>
+    </message>
+
+    <message name="NotifyDropRequestMessage">
+        <part name="data" element="tns:NotifyDropRequest"/>
+    </message>
+
+    <portType name="RegistrationPortType">
+        <operation name="RegisterCourse">
+            <input message="tns:RegisterCourseRequestMessage"/>
+            <output message="tns:RegisterCourseResponseMessage"/>
+        </operation>
+
+        <operation name="GetTranscript">
+            <input message="tns:GetTranscriptRequestMessage"/>
+            <output message="tns:GetTranscriptResponseMessage"/>
+        </operation>
+
+        <operation name="NotifyDrop">
+            <input message="tns:NotifyDropRequestMessage"/>
+        </operation>
+    </portType>
+
+    <binding name="RegistrationSOAPBinding" type="tns:RegistrationPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+        <operation name="RegisterCourse">
+            <soap:operation soapAction="RegisterCourse"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+
+        <operation name="GetTranscript">
+            <soap:operation soapAction="GetTranscript"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+
+        <operation name="NotifyDrop">
+            <soap:operation soapAction="NotifyDrop"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+        </operation>
+    </binding>
+
+    <service name="CourseRegistrationService">
+        <port name="RegistrationSOAPPort" binding="tns:RegistrationSOAPBinding">
+            <soap:address location="http://localhost:8080/20231143/RegistrationService"/>
+        </port>
+    </service>
+</definitions>

@@ -1,0 +1,23 @@
+1) Operation Types
+
+- BookRoom: Request-response (has both input and output).
+- CancelBooking: Request-response (has both input and output).
+- ReportRoomCleaned: One-way (only has an input).
+
+2) The 5 Broken References
+
+- Line 27: References a missing `bookingId` element. Fix: Add `<xsd:element name="bookingId" type="xsd:string"/>` to the schema in `<types>`.
+- Line 39: Points to a missing `CancelResponse` message. Fix: Define the message with a `status` part of type `xsd:string`.
+- Line 45: Uses `HotelPort`, which doesn't exist. Fix: Change it to `type="tns:HotelPortType"`.
+- Line 52: References an undeclared `CheckAvailability` operation. Fix: Add this operation (along with its input/output messages) to the `portType`.
+- Line 59: Points to `HotelServiceBinding` instead of the actual binding name. Fix: Update it to `binding="tns:HotelBinding"`.
+
+3) Moving to a New URL
+
+- What changes: Just line 60, updating the address to `<soap:address location="https://hotel.example.com/ws"/>`.
+- Why the rest stays the same: The `message` and `portType` define what the service does (its abstract interface), while `<soap:address>` just points to where it lives on the network.
+- Key concept: This is Location Transparency—the service can move to a new server without breaking its core interface.
+
+4) The Catch with ReportRoomCleaned
+
+Since it's a one-way operation, there is no reply. Once the client sends the request, it has no way of knowing if the server actually got it, updated the room status, or ran into an error.
